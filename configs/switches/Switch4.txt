@@ -1,0 +1,21 @@
+Switch>enable
+Switch#config t
+switch4(config)#interface g0/1
+switch4(config-if)#switchport mode trunk
+switch4(config-if)#switchport trunk allowed vlan 40,80
+switch4(config-if)#switchport trunk native vlan 40
+switch4(config)#interface range fa0/1 - 2
+switch4(config-if-range)#switchport mode access
+switch4(config-if-range)#switchport access vlan 60
+% Access VLAN does not exist. Creating vlan 60
+switch4(config)#interface range fa0/3 - 4
+switch4(config-if-range)#switchport mode access
+switch4(config-if-range)#switchport access vlan 70
+% Access VLAN does not exist. Creating vlan 70
+switch4(config)#interface g0/2
+switch4(config-if)#switchport trunk allowed vlan 40,60,70,80
+switch4(config-if)#switchport trunk native vlan 40
+switch4(config)#vlan 40
+switch4(config)#vlan 80
+switch4(config)#end
+switch4#write

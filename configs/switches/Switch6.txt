@@ -1,0 +1,20 @@
+Switch6>enable
+Switch#config t
+switch6(config)#interface g0/2
+switch6(config-if)#switchport mode trunk
+switch6(config-if)#switchport trunk allowed vlan 10,20
+switch6(config-if)#switchport trunk native vlan 10
+switch6(config)#interface range fa0/1 - 2
+switch6(config-if-range)#switchport mode access
+switch6(config-if-range)#switchport access vlan 10
+% Access VLAN does not exist. Creating vlan 10
+switch6(config)#interface range fa0/3 - 4
+switch6(config-if-range)#switchport mode access
+switch6(config-if-range)#switchport access vlan 30
+% Access VLAN does not exist. Creating vlan 30
+switch6(config)#interface g0/1
+switch6(config-if)#switchport mode trunk
+switch6(config-if)#switchport trunk allowed vlan 10,20,30
+switch6(config-if)#switchport trunk native vlan 10
+switch6(config)#end
+switch6#write

@@ -1,0 +1,35 @@
+m_switch0>enable
+m_switch0#config t
+m_switch0(config)#interface g0/2
+m_switch0(config-if)#switchport trunk encapsulation dot1q
+m_switch0(config-if)#switchport mode trunk
+m_switch0(config-if)#switchport trunk allowed vlan 40,60,70,80
+m_switch0(config-if)#switchport trunk native vlan 40
+m_switch0(config)#interface range f0/1 - 2
+m_switch0(config-if-range)#switchport mode access
+m_switch0(config-if-range)#switchport access vlan 40
+% Access VLAN does not exist. Creating vlan 40
+m_switch0(config)#interface range fa0/3 - 4
+m_switch0(config-if-range)#switchport mode access
+m_switch0(config-if-range)#switchport access vlan 50
+% Access VLAN does not exist. Creating vlan 50
+m_switch0(config)#vlan 60
+m_switch0(config)#vlan 70
+m_switch0(config)#vlan 80
+m_switch0(config)#ip routing
+m_switch0(config)#interface vlan 40
+m_switch0(config-if)#ip address 180.19.127.254 255.255.128.0
+m_switch0(config)#interface vlan 50
+m_switch0(config-if)#ip address 180.19.191.254 255.255.192.0
+m_switch0(config)#interface vlan 60
+m_switch0(config-if)#ip address 180.19.223.254 255.255.224.0
+m_switch0(config)#interface vlan 70
+m_switch0(config-if)#ip address 180.19.227.254 255.255.252.0
+m_switch0(config)#interface vlan 80
+m_switch0(config-if)#ip address 180.19.229.254 255.255.254.0
+m_switch0(config)#interface g0/1
+m_switch0(config-if)#no switchport
+m_switch0(config-if)#ip address 180.19.230.2 255.255.255.252
+m_switch0(config-if)#no shutdown
+m_switch0(config)#ip route 0.0.0.0 0.0.0.0 180.19.230.1
+m_switch0(config)#end

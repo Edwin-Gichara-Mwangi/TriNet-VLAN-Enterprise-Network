@@ -1,0 +1,26 @@
+Router2>enable
+Router2#config t
+Router2(config)#interface g0/1
+Router2(config-if)#ip address 180.19.230.1 255.255.255.252
+Router2(config-if)#no shutdown
+Router2(config)#interface g0/3/0
+Router2(config-if)#ip address 194.18.10.2 255.255.255.252
+Router2(config-if)#no shutdown
+Router2(config)#interface g0/1/0
+Router2(config-if)#ip address 189.90.12.2 255.255.255.252
+Router2(config-if)#no shutdown
+Router2(config)#ip route 180.19.0.0 255.255.128.0 180.19.230.2
+Router2(config)#ip route 180.19.128.0 255.255.192.0 180.19.230.2
+Router2(config)#ip route 180.19.192.0 255.255.224.0 180.19.230.2
+Router2(config)#ip route 180.19.224.0 255.255.252.0 180.19.230.2
+Router2(config)#ip route 180.19.228.0 255.255.254.0 180.19.230.2
+Router2(config)#ip route 90.0.0.0 255.128.0.0 189.90.12.1
+Router2(config)#ip route 90.128.0.0 255.240.0.0 189.90.12.1
+Router2(config)#ip route 90.144.0.0 255.248.0.0 189.90.12.1
+Router2(config)#ip route 90.152.0.0 255.254.0.0 189.90.12.1
+Router2(config)#ip route 90.154.0.0 255.255.0.0 189.90.12.1
+Router2(config)#ip route 192.168.1.0 255.255.255.192 194.18.10.1
+Router2(config)#ip route 192.168.1.64 255.255.255.224 194.18.10.1
+Router2(config)#ip route 192.168.1.96 255.255.255.248 194.18.10.1
+Router2(config)#end
+Router2#write

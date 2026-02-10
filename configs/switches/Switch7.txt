@@ -1,0 +1,16 @@
+Switch7>enable
+switch7#config t
+switch7(config)#interface range fa0/3 - 4
+switch7(config-if-range)#switchport mode access
+switch7(config-if-range)#switchport access vlan 10
+% Access VLAN does not exist. Creating vlan 10
+switch7(config-if-range)#interface range fa0/1 - 2
+switch7(config-if-range)#switchport mode access
+switch7(config-if-range)#switchport access vlan 20
+% Access VLAN does not exist. Creating vlan 20
+switch7(config)#interface g0/2
+switch7(config-if)#switchport mode trunk
+switch7(config-if)#switchport trunk allowed vlan 10,20
+switch7(config-if)#switchport trunk native vlan 10
+switch7(config-if)#end
+switch7#write

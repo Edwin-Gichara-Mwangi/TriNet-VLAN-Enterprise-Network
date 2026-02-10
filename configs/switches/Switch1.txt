@@ -1,0 +1,22 @@
+Switch1>enable
+Switch1#config t
+switch1(config)#interface range fa0/1 - 2
+switch1(config-if-range)#switchport mode access
+switch1(config-if-range)#switchport access vlan 100
+% Access VLAN does not exist. Creating vlan 100
+switch1(config)#interface range fa0/3 - 4
+switch1(config-if-range)#switchport mode access
+switch1(config-if-range)#switchport access vlan 120
+% Access VLAN does not exist. Creating vlan 120
+switch1(config)#interface g0/1
+switch1(config-if)#switchport mode trunk
+switch1(config-if)#switchport trunk allowed vlan 90,100
+switch1(config)#interface range fa0/1 - 2
+switch1(config-if-range)#no switchport access vlan 100
+switch1(config-if-range)#switchport access vlan 110
+% Access VLAN does not exist. Creating vlan 110
+switch1(config)#vlan 90
+switch1(config)#interface g0/2
+switch1(config-if)#switchport mode trunk
+switch1(config-if)#switchport trunk allowed vlan 90,100,110,120
+switch1(config)#end

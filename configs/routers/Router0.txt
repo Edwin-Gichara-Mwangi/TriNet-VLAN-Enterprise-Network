@@ -1,0 +1,32 @@
+Router0>enable
+Router0#config t
+router0(config)#interface g0/1
+router0(config-if)#ip address 192.168.1.62 255.255.255.192
+router0(config-if)#description native_vlan_10
+router0(config-if)#no shutdown
+router0(config-if)#interface g0/1.20
+router0(config-subif)#encapsulation dot1q 20
+router0(config-subif)#ip address 192.168.1.94 255.255.255.224
+router0(config-subif)#description vlan_20
+router0(config-subif)#interface g0/1.30
+router0(config-subif)#encapsulation dot1q 30
+router0(config-subif)#ip address 192.168.1.102 255.255.255.248
+router0(config-subif)#exit
+router0(config)#interface g0/3/0
+router0(config-if)#ip address 194.18.10.1 255.255.255.252
+router0(config-if)#no shutdown
+router0(config)#interface g0/2/0
+router0(config-if)#ip address 126.50.80.1 255.255.255.252
+router0(config-if)#no shutdown
+router0(config)#ip route 90.0.0.0 255.128.0.0 126.50.80.2
+router0(config)#ip route 90.128.0.0 255.240.0.0 126.50.80.2
+router0(config)#ip route 90.144.0.0 255.248.0.0 126.50.80.2
+router0(config)#ip route 90.152.0.0 255.254.0.0 126.50.80.2
+router0(config)#ip route 90.154.0.0 255.255.0.0 126.50.80.2
+router0(config)#ip route 180.19.0.0 255.255.128.0 194.18.10.2
+router0(config)#ip route 180.19.128.0 255.255.192.0 194.18.10.2
+router0(config)#ip route 180.19.192.0 255.255.224.0 194.18.10.2
+router0(config)#ip route 180.19.224.0 255.255.252.0 194.18.10.2
+router0(config)#ip route 180.19.228.0 255.255.254.0 194.18.10.2
+router0(config)#end
+router0#write

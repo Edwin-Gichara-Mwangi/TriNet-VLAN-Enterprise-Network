@@ -1,0 +1,16 @@
+Switch5>enable
+Switch5#config t
+switch5(config)#interface range fa0/3 - 5
+switch5(config-if-range)#switchport mode access
+switch5(config-if-range)#switchport access vlan 40
+% Access VLAN does not exist. Creating vlan 40
+switch5(config-if-range)#interface range fa0/1 - 2
+switch5(config-if-range)#switchport mode access
+switch5(config-if-range)#switchport access vlan 80
+% Access VLAN does not exist. Creating vlan 80
+switch5(config)#interface g0/1
+switch5(config-if)#switchport mode trunk
+switch5(config-if)#switchport trunk allowed vlan 40,80
+switch5(config-if)#switchport trunk native vlan 40
+switch5(config-if)#end
+switch5#write
